@@ -1,0 +1,10 @@
+[package]
+name = "css-compiler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+image-engine = { path = "../image-engine" }
+serde = { workspace = true }
+thiserror = { workspace = true }

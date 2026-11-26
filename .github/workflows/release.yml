@@ -1,0 +1,43 @@
+name: Release Windows Binary
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build & Publish Windows x64 Release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Package agent-theme-windows-x64.zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          Copy-Item "target/release/agent-theme.exe" "dist/agent-theme.exe" -Force
+          Copy-Item "README.md" "dist/README.md" -Force -ErrorAction SilentlyContinue
+          Copy-Item "skills/agent-theme-studio/SKILL.md" "dist/SKILL.md" -Force -ErrorAction SilentlyContinue
+          Compress-Archive -Path "dist/*" -DestinationPath "agent-theme-windows-x64.zip" -Force
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            agent-theme-windows-x64.zip
+            target/release/agent-theme.exe
+          generate_release_notes: true

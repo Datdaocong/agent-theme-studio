@@ -1,0 +1,17 @@
+[package]
+name = "agent-theme-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "agent-theme"
+path = "src/main.rs"
+
+[dependencies]
+image-engine = { path = "../image-engine" }
+css-compiler = { path = "../css-compiler" }
+cdp-bridge = { path = "../cdp-bridge" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
